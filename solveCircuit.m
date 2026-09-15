@@ -11,18 +11,18 @@ C = [1,10,47,1e3,1]*1e-9; % Capacitance values as ordered in the circuit
 
 Z_C = (1/fs)./(2.*C); % Reference Resistance for capacitors
 
-%    Nl Ro C4 C3 C1 R1 Rd R2 R4 R5 in C2 C4
+%    Nl Ro C5 C3 C1 R1 Rd R2 R4 R5 in C2 C4
 Bv = [1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1;  % Nl
-      0, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1;  % Ro
-      0, 0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1;  % C4
+      0, 1, 0, 0, 0, 0, 0, 0,-1,-1, 0, 0,-1;  % Ro
+      0, 0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1;  % C5
       0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0;  % C3
       0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0;  % C1
       0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 0]; % R1
 
-%    Nl Ro C4 C3 C1 R1 Rd R2 R4 R5 in C2 C4
+%    Nl Ro C5 C3 C1 R1 Rd R2 R4 R5 in C2 C4
 Bi = [1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1;  % Nl
-      0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1;  % Ro
-      0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1;  % C4
+      0, 1, 0, 0, 0, 0, 0, 0, 0,-1, 0, 0,-1;  % Ro
+      0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1;  % C5
       0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0;  % C3
       0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0;  % C1
       0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 0]; % R1
@@ -30,7 +30,7 @@ Bi = [1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1;  % Nl
 ports = length(Bi);
 nl_ports = 1;
 
-Z_d = [nan(1,nl_ports), R_v(2), Z_C([4,3,1]), R(1), R_v(1)*(1-gain)+R(3), R([2,4,5]), 5e3,Z_C([2,4])];
+Z_d = [nan(1,nl_ports), R_v(2), Z_C([5,3,1]), R(1), R_v(1)*(1-gain)+R(3), R([2,4,5]), 5e3,Z_C([2,4])];
 
 Z = sym(diag(Z_d));
 
@@ -69,9 +69,10 @@ S_loc = S_sol(1:nl_ports,:);
 
 Vout = zeros(length(t), 1);
 a = load("a_init_vals.mat").a;
+% a = zeros(ports, 1);
 b = zeros(ports, 1);
 
-%save("Z.mat", "Z_sol");
+% save("Z.mat", "Z_sol");
 
 for i = 1:length(t)
     % Update reflected waves
@@ -82,9 +83,9 @@ for i = 1:length(t)
     a(1:nl_ports) = S_loc * b;
     % some stuff that i didn't understand
     
-    [b_nl, ~] = ADiodesWrightOmega_rho1(a(1,1),Z_sol(1,1));
+    [b_nl, ~] = ADiodesWrightOmega_rho1(a(1),Z_sol(1,1));
 
-    b(1,1) = b_nl;
+    b(1) = b_nl;
 
     %global scattering
     a = S_sol*b;
@@ -92,6 +93,6 @@ for i = 1:length(t)
     Vout(i) = (a(2) + b(2))/2;
 end
 
-% save("a_init_vals.mat", "a");
+%save("a_init_vals.mat", "a");
     
 end
