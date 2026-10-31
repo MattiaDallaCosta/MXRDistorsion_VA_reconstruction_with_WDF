@@ -10,7 +10,7 @@ fs = 96000
 StopTime = .1
 
 t = np.append(np.arange(0,StopTime,1/fs), StopTime)
-amp = 9
+amp = .7
 f = 50
 
 Vin = amp * np.sin(2*math.pi*f*t) 
@@ -27,7 +27,7 @@ plt.figure(figsize=(10, 5))
 
 # plt.plot(t, Vin, label="Vin")
 plt.plot(t, Out1, label="Vout")
-plt.plot(t, Vout_sim, label="Vout_sim")
+plt.plot(t, Vout_sim, "--",label="Vout_sim")
 
 plt.xlabel("Time (s)")
 plt.ylabel("Voltage (V)")

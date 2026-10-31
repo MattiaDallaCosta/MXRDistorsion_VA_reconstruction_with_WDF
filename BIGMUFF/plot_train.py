@@ -59,6 +59,11 @@ I_pred1 = 0.5 * (X_test[:,0] - test_preds[:,0]) / Z[0]
 I_true2 = 0.5 * (X_test[:,1] - Y_test[:,1]) / Z[1]
 I_pred2 = 0.5 * (X_test[:,1] - test_preds[:,1]) / Z[1]
 
+I_true1 = 2 * Y_test[:,0] - X_test[:,0]
+I_pred1 = 2 * test_preds[:,0] - X_test[:,0]
+I_true2 = 2 * Y_test[:,1] - X_test[:,1]
+I_pred2 = 2 * test_preds[:,1] - X_test[:,1]
+
 # print("I_true:", I_true.shape)
 # print("I_pred:", I_pred.shape)
 
@@ -69,30 +74,30 @@ fig, ((ax1, ax2), (ax3, ax4)) = plt.subplots(
 )
 ax1.scatter(X_test[:,0], Y_test[:,0], s=.5, label="true")
 ax1.scatter(X_test[:,0], test_preds[:,0], s=.5, label="predicted")
-ax1.set_title("a and b for be")
+ax1.set_title("a and V for be")
 ax1.set_xlabel("a (V)")
-ax1.set_ylabel("b (V)")
+ax1.set_ylabel("V (V)")
 ax1.legend()
 ax1.grid(True)
 
 ax3.scatter(X_test[:,1], Y_test[:,1], s=.5, label="true")
 ax3.scatter(X_test[:,1], test_preds[:,1], s=.5, label="predicted")
-ax3.set_title("a and b for bc")
+ax3.set_title("a and V for bc")
 ax3.set_xlabel("a (V)")
-ax3.set_ylabel("b (V)")
+ax3.set_ylabel("V(V)")
 ax3.legend()
 ax3.grid(True)
 
-ax2.scatter(V_true[:,0], I_true1, s=.5, label="true")
-ax2.scatter(V_pred[:,0], I_pred1, s=.5, label="predicted")
+ax2.scatter(Y_test[:,0], I_true1, s=.5, label="true")
+ax2.scatter(test_preds[:,0], I_pred1, s=.5, label="predicted")
 ax2.set_title("V/I curve for be")
 ax2.set_xlabel("V (V)")
 ax2.set_ylabel("I (A)")
 ax2.legend()
 ax2.grid(True)
 
-ax4.scatter(V_true[:,1], I_true2, s=.5, label="true")
-ax4.scatter(V_pred[:,1], I_pred2, s=.5, label="predicted")
+ax4.scatter(Y_test[:,1], I_true2, s=.5, label="true")
+ax4.scatter(test_preds[:,1], I_pred2, s=.5, label="predicted")
 ax4.set_title("V/I curve for bc")
 ax4.set_xlabel("V (V)")
 ax4.set_ylabel("I (A)")

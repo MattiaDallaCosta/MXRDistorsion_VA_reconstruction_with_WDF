@@ -51,7 +51,7 @@ print("Test:", X_test.shape)
 train_dataset = TensorDataset(X_train, Y_train)
 train_loader = DataLoader(
     train_dataset,
-    batch_size=128,
+    batch_size=256,
     shuffle=True,
 )
 
@@ -64,13 +64,13 @@ train_loader = DataLoader(
 
 model = MLP2x16()
 criterion = NMSELoss()
-optimizer = optim.Adam(model.parameters(), lr=9e-4)
+optimizer = optim.Adam(model.parameters(), lr=7e-4)
 
 # scheduler = torch.optim.lr_scheduler.StepLR(optimizer, step_size=350, gamma=0.8)
 scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(
     optimizer,
     mode="min",
-    factor=0.7,
+    factor=0.8,
     patience=2,
     min_lr=1e-8,
 )

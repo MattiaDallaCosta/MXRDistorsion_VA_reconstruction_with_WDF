@@ -30,7 +30,6 @@ Z = sym(diag(Z_d));
 Zsym = sym('z',[nl_ports nl_ports],'real');
 
 Z(1:nl_ports,1:nl_ports) = Zsym;
-Z_2(1:nl_ports,1:nl_ports) = Zsym;
 
 S = 2* Q.' * inv(Q*inv(Z)*Q.') * Q * inv(Z) - eye(ports);
 
